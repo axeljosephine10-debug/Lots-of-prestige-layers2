@@ -10,7 +10,7 @@ const loadStats = true;
 const initialClickDelay = 200;
 const clickSpeed = 1000 / 30;*/
 let xpSoftcapRoot = 1
-let scStart = new Decimal('1e303')
+let scStart = new Decimal('1e3000000000000000000000000003')
 let Boosts = {
     PrestigeXPMult : 7000,
     LeavesXPMult : 1,
@@ -32,16 +32,16 @@ let Boosts = {
     ObsidianMagicMult : 1,
     FrostGemsWaterMult: 1,
     EntropyFrostMult: 1,
-    TierXPPow: 1,
-    ShardTPMult: 1,
-    PlasmaEntropyPow: 1,
-    PlasmaTPMult: 1,
-    TimeTPMult: 1,
-    StardustShardMult: 1,
-    QuarksPlasmaMult: 1,
-    FermionShardMult: 1,
-    StarStardustMult: 1,
-    QuasarPlasmaMult: 1,
+    TierXPPow: 99.60,
+    ShardTPMult: 1000,
+    PlasmaEntropyPow: 1000,
+    PlasmaTPMult: 1000,
+    TimeTPMult: 1000,
+    StardustShardMult: 1000,
+    QuarksPlasmaMult: 1000,
+    FermionShardMult: 1000,
+    StarStardustMult: 1000,
+    QuasarPlasmaMult: 1000,
 }
 let ResetCurrencies = {
     PPts: 1000,
