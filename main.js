@@ -866,7 +866,7 @@ function Obsidian(){
     }
 }
 function FrostGems(){
-    if (Currencies.Obsidian.gte(50)){
+    if (Currencies.Obsidian.gte(30)){
         SetReset(17);
         Currencies.FrostGems = Currencies.FrostGems.add(ResetCurrencies.FrostGems);
         PoisonReset();
@@ -881,7 +881,7 @@ function FrostGems(){
     }
 }
 function Entropy(){
-    if (Currencies.FrostGems.gte(100e3)){
+    if (Currencies.FrostGems.gte(1e3)){
         SetReset2(0);
         SetReset(18)
         Currencies.Entropy = Currencies.Entropy.add(ResetCurrencies.Entropy);
@@ -990,7 +990,7 @@ function RiftReset(){
     Tick();
 }
 function Rift(){
-    if (Currencies.Entropy.gte(7500)){
+    if (Currencies.Entropy.gte(1)){
         SetReset2(1);
         Currencies.Shards = Currencies.Shards.add(ResetCurrencies.Shards);
         ResetCurrencies.Shards = new Decimal(0)
@@ -998,7 +998,7 @@ function Rift(){
     }
 }
 function Plasma(){
-    if (Currencies.Shards.gte(130)){
+    if (Currencies.Shards.gte(1)){
         SetReset2(2);
         Currencies.Plasma = Currencies.Plasma.add(ResetCurrencies.Plasma);
         Currencies.Shards = new Decimal(1.5)
@@ -1008,7 +1008,7 @@ function Plasma(){
     }
 }
 function Time(){
-    if (Currencies.Plasma.gte(250)){
+    if (Currencies.Plasma.gte(10)){
         SetReset2(3);
         Currencies.TimeGain = Currencies.TimeGain.add(ResetCurrencies.Time);
         Currencies.Shards = new Decimal(1)
@@ -1021,7 +1021,7 @@ function Time(){
     }
 }
 function Stardust(){
-    if (Currencies.Time.gte(150000)){
+    if (Currencies.Time.gte(15)){
         SetReset2(4);
         Currencies.Stardust = Currencies.Stardust.add(ResetCurrencies.Stardust);
         Currencies.Shards = new Decimal(1)
@@ -1036,7 +1036,7 @@ function Stardust(){
     }
 }
 function Quarks(){
-    if (Currencies.Stardust.gte(2e3)){
+    if (Currencies.Stardust.gte(1)){
         SetReset2(5);
         Currencies.Quarks = Currencies.Quarks.add(ResetCurrencies.Quarks);
         Currencies.Shards = new Decimal(1)
@@ -1053,7 +1053,7 @@ function Quarks(){
     }
 }
 function Fermions(){
-    if (Currencies.Quarks.gte(100)){
+    if (Currencies.Quarks.gte(1)){
         SetReset2(6);
         Currencies.Fermions = Currencies.Fermions.add(ResetCurrencies.Fermions);
         Currencies.Shards = new Decimal(1)
@@ -1089,14 +1089,14 @@ function StarReset(){
     RiftReset();
 }
 function Stars(){
-    if (Currencies.Fermions.gte('500')){
+    if (Currencies.Fermions.gte('1')){
         SetReset2(7);
         Currencies.Stars = Currencies.Stars.add(ResetCurrencies.Stars);
         StarReset();
     }
 }
 function Quasar(){
-    if (Currencies.Stars.gte('400')){
+    if (Currencies.Stars.gte('1')){
         SetReset2(8);
         Currencies.Quasars = Currencies.Quasars.add(ResetCurrencies.Quasar);
         Currencies.Stars = new Decimal(0)
@@ -1173,7 +1173,7 @@ let Abbreviations = ["k","M","B","T","Qd","Qn","Sx","Sp","Oc","No"];
 let Abbreviations2 = ["","U","D","T","Qt","Qn","Sx","Sp","Oc","Nv"];
 let Abbreviations3 = ["","De","Vt","Tg","qg","Qg","sg","Sg","Og","Ng"];
 let Abbreviations4 = ["","Ce","Dn","Tr","Qu","Qe","Se","Si","Ot","Ni"];
-function Format(Val,fix) {
+let Abbreviations5 = ["Mi","Mc","Na","Pic","Fm","Att","Zp","Yc","Xn","Vec","Mec","]; function Format(Val,fix) {
     const valDecimal = new Decimal(Val);
     if (valDecimal.gte('1e1000000')) {
         return "e" + Format(valDecimal.log10())
@@ -1264,7 +1264,7 @@ function ChangeSCStart(){
         scStart = new Decimal('1e303')
         scs = 303
         document.getElementById("SCStartButton").textContent = "Scientific notation starts at 1e303 (1Ce)"
-    }
+    } else if (scs == 3000000003){
 }
 function CalculateLevel() {
     if (XP.gte(10)){
@@ -1298,43 +1298,43 @@ function CalculateTier() {
 }
 function BuyUpg(upg){
     if (upg==1){
-        if (Currencies.Shards.gte(4)){
+        if (Currencies.Shards.gte(1)){
             Currencies.MultiShards = true
         }
     } else if (upg==2){
-        if (Currencies.Shards.gte(25)){
+        if (Currencies.Shards.gte(10)){
             Currencies.EntropyBoost = true
         }
     } else if(upg==3){
-        if (Currencies.Plasma.gte(2)){
+        if (Currencies.Plasma.gte(1)){
             Currencies.PlasmaTP = true
         }
     } else if (upg==4){
-        if (Currencies.Plasma.gte(3)){
+        if (Currencies.Plasma.gte(2)){
             Currencies.PlasmaShards = true
         }
     } else if (upg==5){
-        if (Currencies.Time.gte(1000)){
+        if (Currencies.Time.gte(1)){
             Currencies.TimedBoost = true
         }
     } else if (upg==6){
-        if (Currencies.Time.gte(10000)){
+        if (Currencies.Time.gte(10)){
             Currencies.StrongerTime = true
         }
     } else if (upg==7){
-        if (Currencies.Stardust.gte(100)){
+        if (Currencies.Stardust.gte(10)){
             Currencies.StardustRecovery = true
         }
     } else if (upg==8){
-        if (Currencies.Quarks.gte(2.5)){
+        if (Currencies.Quarks.gte(1)){
             Currencies.QuarkGen = true
         }
     } else if (upg==9){
-        if (Currencies.Quarks.gte(5)){
+        if (Currencies.Quarks.gte(2)){
             Currencies.PlasmaBooster = true
         }
     } else if (upg==10){
-        if (Currencies.Stars.gte(10)){
+        if (Currencies.Stars.gte(5.59)){
             Currencies.QuarkBooster = true
         }
     }
