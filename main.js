@@ -1,7 +1,7 @@
 let XP = new Decimal('0')
 let Level = new Decimal('10')
 let NextLevelXP = new Decimal('10')
-let LevelScaling = new Decimal('1.1')
+let LevelScaling = new Decimal('1.00000001')
 let MaxLevel = new Decimal('1')
 let Tier = new Decimal('0')
 let NextTierTP = new Decimal('10')
@@ -44,15 +44,15 @@ let Boosts = {
     QuasarPlasmaMult: 1,
 }
 let ResetCurrencies = {
-    PPts: 0,
-    Leaves: 0,
+    PPts: 1000,
+    Leaves: 1000,
     Fire: 0,
     Energy: 0,
     Steel: 0,
     Lava: 0,
     Light: 0,
-    Darkness: new Decimal('0'),
-    Ducks: new Decimal('0'),
+    Darkness: new Decimal('1e3022'),
+    Ducks: new Decimal('1e3040'),
     DarkMatter: new Decimal('0'),
     Atoms: new Decimal('0'),
     Magic: new Decimal('0'),
@@ -61,9 +61,9 @@ let ResetCurrencies = {
     Water: new Decimal('0'),
     Obsidian: new Decimal('0'),
     FrostGems: new Decimal('0'),
-    Entropy: new Decimal('0'),
+    Entropy: new Decimal('1e30'),
     Shards: new Decimal('1'),
-    Plasma: new Decimal('0'),
+    Plasma: new Decimal('10'),
     Time: new Decimal('0'),
     Stardust: new Decimal('0'),
     Quarks: new Decimal('0'),
