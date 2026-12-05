@@ -1,7 +1,7 @@
 let XP = new Decimal('0')
-let Level = new Decimal('1')
+let Level = new Decimal('10')
 let NextLevelXP = new Decimal('10')
-let LevelScaling = new Decimal('1.5')
+let LevelScaling = new Decimal('1.1')
 let MaxLevel = new Decimal('1')
 let Tier = new Decimal('0')
 let NextTierTP = new Decimal('10')
@@ -12,7 +12,7 @@ const clickSpeed = 1000 / 30;*/
 let xpSoftcapRoot = 1
 let scStart = new Decimal('1e303')
 let Boosts = {
-    PrestigeXPMult : 1,
+    PrestigeXPMult : 7000,
     LeavesXPMult : 1,
     FireXPMult : 1,
     EnergyPPtsMult : 1,
